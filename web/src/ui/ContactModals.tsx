@@ -40,7 +40,7 @@ function EmailPanel() {
     <div className="pop-email">
       <div className="pop-kicker">Get in touch</div>
       <h2 className="pop-title">Let’s talk</h2>
-      <p className="pop-lead">Open to marketing roles in Metro Vancouver. The fastest way to reach me is email.</p>
+      <p className="pop-lead">Open to marketing, client operations and AI automation roles in Metro Vancouver. The fastest way to reach me is email.</p>
       <button className="pop-address" onClick={copy} aria-label={`Copy ${EMAIL}`}>
         {EMAIL}
         <span className="pop-copy">{copied ? 'Copied' : 'Copy'}</span>

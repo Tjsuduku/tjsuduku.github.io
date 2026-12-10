@@ -104,7 +104,7 @@ function Closing() {
       <div className="closing-kicker">Thanks for scrolling</div>
       <h2 className="closing-title">Let’s work together</h2>
       <p className="closing-lead">
-        Open to marketing roles in Metro Vancouver: social media, paid media, events and content.
+        Open to roles in Metro Vancouver: marketing, client operations and AI automation.
       </p>
       <div className="closing-actions">
         <button className="pop-btn primary" onClick={() => openPanel('email')}>

@@ -140,14 +140,16 @@ const WORKS_EN: WorksLang = {
     {
       id: 'ai',
       no: '07',
-      title: 'AI Production',
-      tagline: 'Workflow automation · generative content',
-      blurb: 'AI built into the work, not instead of it: an automated colour-to-video pipeline, and AI-assisted scripts, visuals and sound.',
+      title: 'AI and Automation',
+      tagline: 'Tools I designed, built and tested',
+      blurb: 'Systems I built with Claude Code that take routine work off a small team, each checked by a person before it goes out: a reply assistant, a self-updating dashboard, a content pipeline and this site.',
       items: [
+        { name: 'Reply assistant with human review', meta: 'Drafts, a person approves', tags: ['Claude Code', 'Testing'], slug: 'reply-assistant' },
+        { name: 'Self-updating reporting dashboard', meta: 'Built to replace a paid tool', tags: ['APIs', 'Automation'], slug: 'reporting-dashboard' },
         { name: 'Colour database to 4K palette videos', meta: '1,921 colours', tags: ['Claude Code', 'Canva'], slug: 'ai-automation' },
-        { name: 'AI in everyday content', meta: 'Brief to finished asset', tags: ['ChatGPT', 'Claude', 'Gemini'], slug: 'ai-content' },
+        { name: 'This 3D site, built end to end', meta: 'Python + Three.js', tags: ['Claude Code', 'GitHub Actions'], slug: 'this-site' },
       ],
-      footer: 'Tools: ChatGPT · Claude · Claude Code · Gemini · Higgsfield · ElevenLabs · Canva · Adobe Creative Suite',
+      footer: 'Tools: Claude · Claude Code · ChatGPT · Gemini · Higgsfield · ElevenLabs · GitHub Actions · Supabase · Canva',
     },
     {
       id: 'agency',
