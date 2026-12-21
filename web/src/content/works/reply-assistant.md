@@ -1,9 +1,9 @@
 ---
 title: Reply assistant with human review
-banner: /works/ai-content/banner.jpg
+banner: /works/reply-assistant/banner.jpg
 year: 2026
 role: Designed, built and tested it
-tags: [Claude Code, Automation, Human review, Testing]
+tags: [Marketing automation, Claude Code, Workflow design, Human review, Quality testing]
 ---
 
 Instagram and Facebook comments and messages were answered by hand, often hours late. I designed and built an assistant that sorts every new message, drafts a reply from approved facts only, and hands anything sensitive to a person.
@@ -13,6 +13,10 @@ Instagram and Facebook comments and messages were answered by hand, often hours 
 ## The brief
 
 Answer customers faster without ever letting an automated reply say something wrong, rude or off-brand.
+
+## The approach
+
+The question was never whether a machine could reply. It was which replies it should be allowed to write. I started with the limits, approved facts, human review and automatic stops, and built the speed inside them.
 
 ## What I did
 
@@ -33,3 +37,7 @@ Early rules read "Great job!" as a job enquiry and "Thanks Sue" as a legal threa
 ## Result
 
 Routine messages get a consistent, accurate draft within minutes, and a person stays in the loop for anything sensitive. A daily email digest shows the team what came in and what was handled.
+
+## Skills and tools
+
+Marketing automation · AI workflow design · Claude Code · Prompt and rule design · Human-in-the-loop review · Customer service operations · Quality assurance testing · Risk and brand safety · Process mapping

@@ -1588,7 +1588,7 @@ canvas {
 /* centred line during the works spin */
 .spin-line {
   position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  z-index: 60; pointer-events: none; opacity: 0; width: min(90vw, 1100px);
+  z-index: 8; /* under the Works cards and case pages, over the 3D */ pointer-events: none; opacity: 0; width: min(90vw, 1100px);
   text-align: center; font-family: 'Mansalva', cursive; color: #fff;
   font-size: clamp(32px, 5.2vw, 76px); line-height: 1.15;
   text-shadow: 0 2px 24px rgba(0,0,0,0.35);
@@ -2103,7 +2103,8 @@ button, .top-link, .pop-btn, .wk-line-btn, .tl-logo {
   /* works cards: less padding, no footer line, shorter intro */
   .wk-card { padding: 40px 18px 36px; gap: 16px; }
   .wk-card-blurb { font-size: 13px; line-height: 1.5; }
-  .wk-foot { display: none; }
+  .wk-foot { margin-top: 18px; padding-top: 14px; }
+  .wk-foot-line { font-size: 12px; line-height: 1.6; }
   .wk-card-cover { border-radius: 10px; }
 
   /* case pages */
@@ -2116,3 +2117,17 @@ button, .top-link, .pop-btn, .wk-line-btn, .tl-logo {
   .tl-entry { padding-bottom: 78vh; }
   .tl-entry:last-child { padding-bottom: 38vh; }
 }
+
+/* ---------- Case pages: note that the top picture is an illustration, not a record of the event ---------- */
+.wk-detail-note { margin-top: 40px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+/* ---------- Laptops with a short window: fit the whole Works card, including the skills line ---------- */
+@media (min-width: 641px) and (max-height: 960px) {
+  .wk-card { gap: clamp(12px, 2.2vh, 22px); padding-top: clamp(28px, 6vh, 64px); }
+  .wk-card-cover { width: clamp(200px, 38vh, 380px); }
+  .wk-line-btn { padding: clamp(8px, 1.4vh, 14px) 0; }
+  .wk-foot { margin-top: 14px; padding-top: 12px; padding-bottom: 40px; gap: 4px; }
+}
+
+/* case pictures: keep heads in frame when the banner is cropped */
+.wk-detail-banner img { object-position: 50% 15%; }

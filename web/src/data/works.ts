@@ -53,7 +53,7 @@ export interface WorksLang {
 }
 
 // Works shown after the 360 spin. Every item with a slug opens src/content/works/<slug>.md.
-// Covers and banners are drawn in code (tools/works-art), not AI. Real photos go in public/works/<slug>/.
+// Covers and banners are AI-made editorial images (prompts in docs/IMAGE-PROMPTS.md). Real photos go in public/works/<slug>/.
 const WORKS_EN: WorksLang = {
   title: 'Works',
   closeLabel: 'Back',
@@ -71,96 +71,100 @@ const WORKS_EN: WorksLang = {
       no: '01',
       title: 'Events',
       tagline: 'Colour of the Year 2027 · 2,500+ attendees',
-      blurb: "Cloverdale's Colour of the Year 2027 launch, built as colour edit booths where designers bring their clients. I led the creative and ran both cities on site.",
+      blurb: "Cloverdale's Colour of the Year 2027 launch, built as colour edit booths where designers bring their clients. I led the creative direction and ran the brand experience on site in both cities.",
       items: [
         { name: 'Colour edit booth · Vancouver', meta: '1,000+ attendees', tags: ['Event marketing', 'Creative lead'], slug: 'coty-vancouver' },
         { name: 'Toronto launch, run on site', meta: '1,500+ attendees', tags: ['Product launch', 'Travelled to run it'], slug: 'coty-toronto' },
       ],
       awards: ['Worked directly with the president and CEO'],
+      footer: "Skills: event marketing · experiential marketing · creative direction · product launch · on-site operations",
     },
     {
       id: 'campaigns',
       no: '02',
       title: 'Campaigns',
       tagline: 'Buy Canadian · Partnerships',
-      blurb: 'Two buy-Canadian campaigns I came up with, plus a partnership with BCAA. Built to reach people who never think about paint.',
+      blurb: "Two buy-Canadian campaigns I conceived and led, plus a partnership with BCAA. Integrated campaigns built to reach people who never think about paint.",
       items: [
         { name: 'Canadian by Canadian', meta: 'Reached beyond the paint industry', tags: ['Own concept'], slug: 'canadian-by-canadian' },
         { name: '30 Days of Made in Canada', meta: '30 businesses · November', tags: ['Own concept', 'Web', 'Social'], slug: 'made-in-canada' },
         { name: 'BCAA Fan Club VIP', meta: 'Partnership + member email', tags: ['Partnership', 'Email'], slug: 'bcaa' },
       ],
+      footer: "Skills: campaign strategy · brand storytelling · partnership marketing · email marketing · copywriting",
     },
     {
       id: 'social',
       no: '03',
       title: 'Social',
       tagline: '348% Instagram + Facebook growth',
-      blurb: 'Organic social for a paint brand with 82 stores: video first, trend-led, planned on a calendar. Plus three LinkedIn pages for three professional audiences.',
+      blurb: "Organic social media strategy for a paint brand with 82 stores: video first, trend-led and planned on a calendar. Plus three LinkedIn pages for three professional audiences.",
       items: [
         { name: 'Instagram and Facebook growth', meta: '348%', tags: ['Organic social'], slug: 'social-growth' },
         { name: 'Top posts', meta: '50K to 100K+ views', tags: ['Video', 'Carousel', 'Meme'], slug: 'top-reels' },
         { name: 'Three LinkedIn pages', meta: '~12K followers', tags: ['Industrial', 'Corporate', 'Specifier'], slug: 'linkedin-pages' },
       ],
-      footer: 'Formats: reels · carousels · memes · content calendars',
+      footer: "Skills: social media strategy · short-form video · content calendars · community management · B2B marketing",
     },
     {
       id: 'paid',
       no: '04',
       title: 'Paid and Dealer',
       tagline: 'Meta Ads · Geofencing · Retargeting',
-      blurb: 'Meta campaigns for authorized dealers across Canada, geofenced and targeted by location, age and job title, on small budgets tuned for cost per click.',
+      blurb: "Paid social campaigns for authorized dealers across Canada, geofenced and targeted by location, age and job title, on focused budgets optimized for cost per click.",
       items: [
         { name: 'Geofenced dealer campaigns', meta: 'Budgets around $2,000', tags: ['Meta Ads', 'Geofencing'], slug: 'dealer-campaigns' },
         { name: 'Ontario dealer awareness', meta: '$500 / month', tags: ['Dealer marketing', 'Community'], slug: 'global-building-supplies' },
       ],
-      footer: 'Targeting: location · age · job title · CPC and CPM optimization',
+      footer: "Skills: Meta Ads Manager · media planning · geofencing · retargeting · A/B testing · CPC and CPM optimization",
     },
     {
       id: 'reputation',
       no: '05',
       title: 'Reputation',
       tagline: '82 locations · 80–150 reviews a week',
-      blurb: 'Every Google review across 82 stores, answered every week, with complaints followed up with stores and HR until they are resolved.',
+      blurb: "Online reputation management for 82 stores: Google reviews answered every week, and complaints followed up with stores and HR until they are resolved.",
       items: [
         { name: 'Google review management', meta: '80–150 a week', tags: ['Google Business Profile'], slug: 'reputation' },
         { name: 'Turning launch criticism into content', meta: 'Negative to positive', tags: ['Community management'], slug: 'feedback-to-content' },
       ],
+      footer: "Skills: reputation management · Google Business Profile · customer experience · social listening · issue response",
     },
     {
       id: 'web',
       no: '06',
       title: 'Web and Content',
       tagline: 'Website · intranet · SEO · labels',
-      blurb: 'The owned channels behind every campaign: website, staff intranet, SEO blog, monthly sales and product labels.',
+      blurb: "The owned channels behind every campaign: website content, staff intranet, SEO blog, monthly sales and product labels, managed as one system.",
       items: [
         { name: 'Website, intranet and SEO blogs', meta: 'Sitefinity CMS', tags: ['Web', 'SEO', 'Labels'], slug: 'web-content' },
       ],
-      footer: 'Also: monthly sale campaigns · product labels · video production and editing',
+      footer: "Skills: website management · Sitefinity CMS · SEO writing · internal communications · label design · video production",
     },
     {
       id: 'ai',
       no: '07',
       title: 'AI and Automation',
       tagline: 'Tools I designed, built and tested',
-      blurb: 'Systems I built with Claude Code that take routine work off a small team, each checked by a person before it goes out: a reply assistant, a self-updating dashboard, a content pipeline and this site.',
+      blurb: "Systems I built with Claude Code that take routine work off a small team, with a person checking what matters: a reply assistant, a reporting dashboard, a content pipeline and this site.",
       items: [
         { name: 'Reply assistant with human review', meta: 'Drafts, a person approves', tags: ['Claude Code', 'Testing'], slug: 'reply-assistant' },
         { name: 'Self-updating reporting dashboard', meta: 'Built to replace a paid tool', tags: ['APIs', 'Automation'], slug: 'reporting-dashboard' },
         { name: 'Colour database to 4K palette videos', meta: '1,921 colours', tags: ['Claude Code', 'Canva'], slug: 'ai-automation' },
         { name: 'This 3D site, built end to end', meta: 'Python + Three.js', tags: ['Claude Code', 'GitHub Actions'], slug: 'this-site' },
       ],
-      footer: 'Tools: Claude · Claude Code · ChatGPT · Gemini · Higgsfield · ElevenLabs · GitHub Actions · Supabase · Canva',
+      footer: "Skills: marketing automation · analytics dashboards · Claude Code · web design · API integration · GitHub Actions · Supabase · Canva",
     },
     {
       id: 'agency',
       no: '08',
       title: 'Agency and Clients',
       tagline: 'Jaalik Tech × Reframes · Boopdog',
-      blurb: 'My own agency since 2022 and client work on the side: paid social, Shopify stores and Instagram for small brands.',
+      blurb: "My own digital marketing agency since 2022, and client work on the side: paid social, web design, Shopify stores and Instagram management for small brands.",
       items: [
         { name: 'Jaalik Tech × Reframes', meta: 'Since 2022', tags: ['Paid social', 'Shopify'], slug: 'jaalik-reframes' },
-        { name: 'Boopdog', meta: 'Social media manager', tags: ['Instagram'], slug: 'boopdog' },
+        { name: 'Boopdog', meta: 'Instagram management', tags: ['Instagram'], slug: 'boopdog' },
       ],
+      footer: "Skills: client management · digital marketing strategy · web design · Shopify · paid social · content production",
     },
   ],
 }
@@ -170,7 +174,7 @@ export const WORKS: Record<'zh' | 'en', WorksLang> = {
   zh: WORKS_EN,
 }
 
-// Section covers (left image of each card), drawn by tools/works-art. A missing file falls back to a numbered panel.
+// Section covers (left image of each card). A missing file falls back to a numbered panel.
 export const SECTION_COVERS: Record<string, string> = {
   events: `${import.meta.env.BASE_URL}works/covers/events.jpg`,
   campaigns: `${import.meta.env.BASE_URL}works/covers/campaigns.jpg`,

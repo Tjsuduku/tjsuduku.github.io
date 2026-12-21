@@ -137,7 +137,7 @@ function Man2({
     mobilePullback: 1.2,
     mobileTimelineShift: 1, // phones: 1 = put the focused sticker group in the middle of the screen (0 = off)
     mobileFocusY: 0.27, // phones: where the focused stickers sit, from the top of the screen (0 top, 1 bottom)
-    mobileCloseupPullback: 1.6, // phones: extra pull-back on close-ups only (up to 1.2 + 1.6 = 2.8x), so the face is smaller
+    mobileCloseupPullback: 2.2, // phones: extra pull-back on close-ups only (up to 1.2 + 2.2 = 3.4x), so the face is smaller
   }
 
   const eye = {

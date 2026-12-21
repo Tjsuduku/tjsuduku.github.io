@@ -235,6 +235,8 @@ function WorkDetail({
               {data.visitLabel} <span aria-hidden="true">↗</span>
             </a>
           )}
+
+          {doc && banner && <p className="wk-detail-note">The picture at the top is illustrative and was made with AI. It is not a photo of the project.</p>}
         </article>
       </motion.div>
     </>
