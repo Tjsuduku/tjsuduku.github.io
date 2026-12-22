@@ -22,15 +22,31 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Mansalva&family=Cormorant+Upright:wght@400;500;600&family=Chiron+GoRound+TC:wght@300;400;500;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- the 3D files start downloading at once, next to the code instead of after it -->
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/mansalva-400.woff2" crossorigin />
+    <link rel="preload" as="fetch" href="./models/me.glb" crossorigin fetchpriority="low" />
+    <link rel="preload" as="fetch" href="./textures/env.hdr" crossorigin fetchpriority="low" />
+    <style>html, body { background: #a7b092; }</style>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- First screen, painted before any script runs. React replaces it with the same thing.
+         Keep the text the same as ABOUT in src/App.tsx. -->
+    <div id="root">
+      <picture class="loading-screen poster" aria-hidden="true">
+        <source media="(max-width: 640px)" srcset="/src/assets/hero-phone.webp" />
+        <img src="/src/assets/hero-desktop.webp" alt="" fetchpriority="high" />
+      </picture>
+      <main class="content">
+        <section class="hero">
+          <div class="about" lang="en">
+            <div class="about-intro">
+              <h1 class="about-title">About TJ</h1>
+              <p class="about-body">I'm TJ, a marketing coordinator in Metro Vancouver. I plan and run social media, paid ads, events and websites for retail brands, and I produce content end to end, from idea and shoot to final edit, with AI built into how I work.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

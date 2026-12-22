@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef, useEffect, type MutableRefObject } from 'react'
+import { Suspense, useMemo, useRef, useEffect, type MutableRefObject, type ReactNode } from 'react'
 import { useThree, useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { EffectComposer, Bloom, DepthOfField, SMAA } from '@react-three/postprocessing'
@@ -612,7 +612,7 @@ function Post2({
 }
 
 // 场景根组件：展示 me.glb（相机由 glb 动画 + 滚动驱动）
-export default function Scene() {
+export default function Scene({ children }: { children?: ReactNode }) {
   const focusRef = useRef(new THREE.Vector3(0, 1.3, 0))
   const frameRef = useRef(0)
   // 逐锚点景深（intro3d 导出的 glb 携带）：Man2 每帧写、Post2 读。dofBokeh=-1 表示无参数 → Post2 走旧全局混合。
@@ -625,6 +625,7 @@ export default function Scene() {
       <Suspense fallback={null}>
         <Lights />
         <Man2 focusRef={focusRef} frameRef={frameRef} dofBokehRef={dofBokehRef} dofRangeRef={dofRangeRef} />
+        {children}
       </Suspense>
 
       <Post2 focusRef={focusRef} frameRef={frameRef} dofBokehRef={dofBokehRef} dofRangeRef={dofRangeRef} />

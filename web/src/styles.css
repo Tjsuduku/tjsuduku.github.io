@@ -1,9 +1,15 @@
+/* Fonts are served from this site (OFL licence): no wait for Google Fonts */
+@font-face { font-family: 'Mansalva'; font-weight: 400; font-display: swap; src: url('./assets/fonts/mansalva-400.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Upright'; font-weight: 400; font-display: swap; src: url('./assets/fonts/cormorant-upright-400.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Upright'; font-weight: 500; font-display: swap; src: url('./assets/fonts/cormorant-upright-500.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Upright'; font-weight: 600; font-display: swap; src: url('./assets/fonts/cormorant-upright-600.woff2') format('woff2'); }
+
 :root {
   --ink: #f4f1ea;
   --muted: rgba(244, 241, 234, 0.6);
   --panel: rgba(12, 16, 24, 0.72);
   --line: rgba(244, 241, 234, 0.14);
-  font-family: 'Helvetica Neue', 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 }
 
 * {
@@ -188,7 +194,7 @@ canvas {
   inset: 0;
   z-index: 12;
   pointer-events: none;
-  font-family: 'Helvetica Neue', 'Chiron GoRound TC', 'PingFang SC', system-ui, sans-serif;
+  font-family: 'Helvetica Neue', 'PingFang SC', system-ui, sans-serif;
 }
 
 /* 发丝内框 */
@@ -276,9 +282,6 @@ canvas {
   padding: 0 24px;
 }
 /* 入场动画放内层：其 fill:both 只锁内层 opacity，不影响外层滚动 opacity */
-.about-intro {
-  animation: fadeDown 1.8s ease both;
-}
 
 .about-title {
   font-family: 'Mansalva', cursive;
@@ -293,7 +296,7 @@ canvas {
 .about-body {
   margin: 0.5em auto 0;
   max-width: min(660px, 88vw);
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', serif;
+  font-family: 'Cormorant Upright', 'PingFang SC', 'Microsoft YaHei', serif;
   font-weight: 500;
   font-size: clamp(8px, 1.05vw, 16px);
   line-height: 1.2;
@@ -316,7 +319,7 @@ canvas {
 
 /* 中文正文：拉丁衬线字体不含汉字，切到系统中文字体并放大行距 */
 .about[lang='zh'] .about-body {
-  font-family: 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-weight: 400;
   font-size: clamp(8.8px, 0.92vw, 12.8px);
   line-height: 1.7;
@@ -331,7 +334,7 @@ canvas {
   z-index: 110;
   min-width: 52px;
   padding: 7px 16px;
-  font-family: 'Helvetica Neue', 'Chiron GoRound TC', 'PingFang SC', system-ui, sans-serif;
+  font-family: 'Helvetica Neue', 'PingFang SC', system-ui, sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -361,7 +364,7 @@ canvas {
   width: min(480px, 90vw);
   margin: 0 6vw 0 auto;
   text-align: left;
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Cormorant Upright', 'PingFang SC', serif;
   font-weight: 600;
   font-size: clamp(28px, 5vw, 56px);
   letter-spacing: 0.02em;
@@ -923,7 +926,7 @@ canvas {
   background: radial-gradient(120% 120% at 30% 25%, rgba(48, 55, 60, 0.5), rgba(29, 33, 36, 0.98));
 }
 .wk-card-cover-no {
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Cormorant Upright', 'PingFang SC', serif;
   font-size: clamp(40px, 7vw, 88px);
   font-weight: 600;
   line-height: 1;
@@ -970,7 +973,7 @@ canvas {
   top: clamp(16px, 4vh, 40px);
   left: clamp(24px, 6vw, 80px);
   z-index: 2;
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Cormorant Upright', 'PingFang SC', serif;
   font-weight: 600;
   font-size: clamp(22px, 3vw, 38px);
   letter-spacing: 0.02em;
@@ -1227,7 +1230,7 @@ canvas {
   background: radial-gradient(120% 120% at 30% 20%, rgba(48, 55, 60, 0.5), rgba(29, 33, 36, 0.98));
 }
 .wk-detail-ph-text {
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Cormorant Upright', 'PingFang SC', serif;
   font-size: clamp(28px, 5vw, 72px);
   font-weight: 600;
   line-height: 1.1;
@@ -1411,53 +1414,21 @@ canvas {
 .loading-screen {
   position: fixed;
   inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #000000;
+  z-index: 0; /* over the canvas, under the text */
+  pointer-events: none;
   opacity: 1;
   transition: opacity 0.6s ease;
+  /* same colours as the 3D backdrop, seen until the still arrives */
+  background: linear-gradient(#9fab8c, #a7b092, #aeb598, #b7ba9b, #bfbfa1);
 }
-
 .loading-screen.is-hidden {
   opacity: 0;
-  pointer-events: none;
 }
-
-.loading-ring {
-  width: clamp(56px, 8vw, 80px);
-  height: clamp(56px, 8vw, 80px);
-  animation: lrSpin 2.4s linear infinite;
-}
-
-.loading-ring svg {
+.loading-screen img {
+  display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-}
-
-.lr-track {
-  fill: none;
-  stroke: rgba(244, 241, 234, 0.12);
-  stroke-width: 3;
-}
-
-.lr-arc {
-  fill: none;
-  stroke: #6f906f;
-  stroke-width: 3;
-  stroke-linecap: round;
-  transform: rotate(-90deg);
-  transform-origin: 50% 50%;
-  transition: stroke-dashoffset 0.35s ease;
-  filter: drop-shadow(0 0 6px rgba(111, 144, 111, 0.55));
-}
-
-@keyframes lrSpin {
-  to {
-    transform: rotate(360deg);
-  }
+  object-fit: cover;
 }
 
 /* ==================================================================

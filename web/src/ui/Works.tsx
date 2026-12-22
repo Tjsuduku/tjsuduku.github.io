@@ -1,10 +1,17 @@
-import { useEffect, useRef, useState, type Ref } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type Ref } from 'react'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
-import rehypeRaw from 'rehype-raw'
 import { WORKS, SECTION_COVERS, type WorkListItem, type WorkSection, type WorksLang } from '../data/works'
 import { getWorkDoc } from '../data/workDocs'
+
+const loadMarkdown = () => import('./Markdown')
+const Markdown = lazy(() =>
+  loadMarkdown().catch(() => ({
+    // lost connection: show the plain text instead of an empty page
+    default: ({ body }: { body: string; Image: unknown }) => (
+      <p style={{ whiteSpace: 'pre-wrap' }}>{body.replace(/<[^>]+>/g, ' ').replace(/!\[.*\n?/g, '')}</p>
+    ),
+  }))
+)
 
 const SHOW_SLOTS =
   import.meta.env.DEV || (typeof window !== 'undefined' && /[?&#]slots/.test(window.location.search + window.location.hash))
@@ -203,14 +210,9 @@ function WorkDetail({
 
           {doc && doc.body ? (
             <div className="wk-md">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                rehypePlugins={[rehypeRaw]}
-                urlTransform={(u) => u}
-                components={{ img: ({ src, alt }) => <MdImage src={src as string} alt={alt as string} /> }}
-              >
-                {doc.body}
-              </ReactMarkdown>
+              <Suspense fallback={null}>
+                <Markdown body={doc.body} Image={MdImage} />
+              </Suspense>
             </div>
           ) : (
             // 无 md：演示详情页支持的组件 —— 介绍文本 + 图片/视频占位 + 跳转按钮
@@ -249,6 +251,12 @@ export default function Works({ lang, innerRef }: { lang: 'en' | 'zh'; innerRef:
   const count = sections.length
 
   const [active, setActive] = useState<WorkListItem | null>(null) // 当前打开详情的作品 item
+
+  // fetch the case page reader once the page is idle, so the first case opens instantly
+  useEffect(() => {
+    const id = setTimeout(loadMarkdown, 4000)
+    return () => clearTimeout(id)
+  }, [])
 
   // 竖滚 pin 转横移：测量整排卡片的实际可横移距离（px），竖滚进度 → 横移
   const galleryRef = useRef<HTMLDivElement>(null)

@@ -7,6 +7,8 @@ import fs from 'node:fs'
 const b64 = (p: string, mime: string) => `data:${mime};base64,${fs.readFileSync(p).toString('base64')}`
 const embed: Plugin = {
   name: 'embed-assets',
+  // the double-click file carries the 3D inside it, so there is nothing to preload
+  transformIndexHtml: { order: 'pre', handler: (html) => html.replace(/^.*rel="preload".*\n/gm, '') },
   transform(code, id) {
     if (/src\/data\/works\.ts$/.test(id)) {
       return code.replace(/`\$\{import\.meta\.env\.BASE_URL\}works\/covers\/(\w+)\.jpg`/g, (m: string, n: string) =>

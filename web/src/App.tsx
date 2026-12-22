@@ -1,26 +1,14 @@
-import { Suspense, useEffect, useRef, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
-import { PerformanceMonitor } from '@react-three/drei'
+import { lazy, Suspense, useCallback, useRef, useState, type ComponentType } from 'react'
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import * as THREE from 'three'
-import Scene from './scene/Scene'
-import NoiseOverlay from './ui/NoiseOverlay'
 import Resume from './ui/Resume'
 import Works from './ui/Works'
 import LoadingScreen from './ui/LoadingScreen'
 import ContactModals, { openPanel, LINKEDIN } from './ui/ContactModals'
-import { useStore } from './store'
 
-function Backdrop() {
-  // 点击空白处收起详情
-  const setActive = useStore((s) => s.setActive)
-  return (
-    <mesh position={[0, 0, -40]} onClick={() => setActive(null)}>
-      <planeGeometry args={[600, 300]} />
-      <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-    </mesh>
-  )
-}
+// three.js and the model load on their own, right away but without holding up the page
+// (if it cannot load, the still picture stays and the rest of the site works)
+const stage: Promise<{ default: ComponentType<{ onReady: () => void }> }> = import('./scene/Stage').catch(() => ({ default: () => null }))
+const Stage = lazy(() => stage)
 
 type Lang = 'en' | 'zh'
 
@@ -121,28 +109,9 @@ function Closing() {
   )
 }
 
-// Sharp on every screen without melting phones: use the device pixel ratio (up to 2),
-// but keep the rendered pixel count under a budget (about 4K on desktop, less on phones).
-function pickDpr() {
-  if (typeof window === 'undefined') return 1
-  const coarse = window.matchMedia?.('(pointer: coarse)').matches
-  const budget = coarse ? 3.2e6 : 8.3e6
-  const fit = Math.sqrt(budget / Math.max(1, window.innerWidth * window.innerHeight))
-  return Math.max(1, Math.min(window.devicePixelRatio || 1, 2, fit))
-}
-
 export default function App() {
-  const [maxDpr, setMaxDpr] = useState(pickDpr)
-  const [dpr, setDpr] = useState(pickDpr)
-  useEffect(() => {
-    const on = () => {
-      const m = pickDpr()
-      setMaxDpr(m)
-      setDpr((d) => Math.min(d, m))
-    }
-    window.addEventListener('resize', on)
-    return () => window.removeEventListener('resize', on)
-  }, [])
+  const [ready, setReady] = useState(false)
+  const onReady = useCallback(() => setReady(true), [])
   const [lang] = useState<Lang>('en')
   const { scrollY } = useScroll()
   // 作品区蒙层：以作品区顶部从视口底进入到视口中部的进度，驱动 3D 渐暗 + 模糊
@@ -171,30 +140,11 @@ export default function App() {
 
   return (
     <>
-      {/* 加载遮罩：模型全部加载完成前覆盖全屏，完成后淡出 */}
-      <LoadingScreen />
-
-      {/* 固定的 3D 背景 */}
-      <div className="scene-bg">
-        <Canvas
-          shadows={{ type: THREE.PCFShadowMap }}
-          dpr={dpr}
-          camera={{ position: [0, 5, 19], fov: 39, near: 0.1, far: 500 }}
-          gl={{ antialias: false, stencil: false, depth: true, toneMapping: THREE.ACESFilmicToneMapping }}
-        >
-          <color attach="background" args={['#0a0e16']} />
-          {/* drops resolution a step if the device cannot keep up, raises it again when it can */}
-          <PerformanceMonitor
-            flipflops={3}
-            onDecline={() => setDpr((d) => Math.max(1, Math.round((d - 0.25) * 4) / 4))}
-            onIncline={() => setDpr((d) => Math.min(maxDpr, Math.round((d + 0.25) * 4) / 4))}
-          />
-          <Suspense fallback={null}>
-            <Backdrop />
-            <Scene />
-          </Suspense>
-        </Canvas>
-      </div>
+      {/* 3D background, with a still of its first frame on top until it is running */}
+      <Suspense fallback={null}>
+        <Stage onReady={onReady} />
+      </Suspense>
+      <LoadingScreen ready={ready} />
 
       {/* 滚动渐暗蒙层 */}
       <motion.div className="scrim" style={{ opacity: scrimOpacity }} aria-hidden="true" />
@@ -235,8 +185,6 @@ export default function App() {
         <div className="hero-meta hm-right">Based in Metro Vancouver</div>
       </motion.div>
 
-      {/* 全屏胶片噪点蒙层（multiply 混合） */}
-      <NoiseOverlay />
       {/* Line shown during the 360° spin into Works (opacity driven from Scene.tsx). Edit SPIN_LINE to change it. */}
       <div id="spin-line" className="spin-line" aria-hidden="true">{SPIN_LINE}</div>
 

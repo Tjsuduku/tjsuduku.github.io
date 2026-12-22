@@ -82,3 +82,11 @@ The same glb and the same page serve phones. Rules in web/src/scene/Scene.tsx (I
 - npm run build gives web/dist, about 13 MB, separate files. This is what goes live.
 - vite.single.config.ts gives web/dist-single/index.html, about 20 MB, everything embedded. Local preview only.
 - base is './' so the site works at username.github.io/repo-name and on a custom domain.
+
+## Fast loading
+
+- First screen: web/index.html paints the text and a still of the first 3D frame before any script runs. Keep its text the same as ABOUT in web/src/App.tsx.
+- Stills: web/src/assets/hero-phone.webp and hero-desktop.webp. Remake them with tools/hero-still/capture.py after changing the model, light or first camera shot, or the picture will jump when the live 3D takes over.
+- three.js and the scene are in their own file (web/src/scene/Stage.tsx), loaded after the page is up. The case page reader (web/src/ui/Markdown.tsx) loads later still.
+- The model uses webp pictures and packed geometry (run_all.sh does this), 1.7 MB instead of 3.8 MB. env.hdr is 512 x 256.
+- Fonts are in web/src/assets/fonts. Do not add Google Fonts links back: that file alone was 555 KB and held up the whole page.
